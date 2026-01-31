@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8"/>
+    <title>Marked in the browser</title>
+    <link 
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.3.0/github-markdown-dark.css" 
+    />
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.6.0/styles/atom-one-dark.min.css" />
+    <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body class="markdown-body">
+    <div id="content"></div>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked-alert/dist/index.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.6.0/highlight.min.js"></script>
+    <script>
+        const markdown = `# Marked in browser
+
+Rendered by **marked**.
+
+> [!NOTE] 
+> This is a note alert box rendered by **marked-alert**.
+
+> [!TIP]
+> This is a tip alert box.
+> \`\`\`javascript
+>  const highlight = "code";
+> \`\`\`
+
+> [!IMPORTANT]
+> This is an important alert box.
+
+> [!WARNING]
+> This is a warning alert box.
+
+> [!CAUTION]
+> This is a caution alert box.
+`;
+
+        marked.use(markedAlert());
+        marked.setOptions({
+            breaks: true,
+            gfm: true,
+            highlight: function (code, lang) {
+                if (window.hljs && lang && hljs.getLanguage(lang)) {
+                    return hljs.highlight(code, { language: lang }).value;
+                }
+                return code;
+            }
+        });
+        document.getElementById("content").innerHTML = marked.parse(markdown);
+
+        // コードブロックにハイライトクラスを追加（念のため）
+        document.querySelectorAll('pre code').forEach((block) => {
+            hljs.highlightElement(block);
+        });
+    </script>
+</body>
+</html>
