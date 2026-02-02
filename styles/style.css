@@ -66,3 +66,7 @@
   margin-right: 0.5rem;
   fill: currentColor;
 }
+
+p {
+  margin-top: 0;
+}
